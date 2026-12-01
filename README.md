@@ -20,6 +20,9 @@ with areas of authority, majority voting and vetoes.
    /plugin marketplace add cbdurietz/dev-tools
    /plugin install agent-team@dev-tools
    ```
+3. Turn on auto-update so new pushes arrive by themselves: open `/plugin`, go to
+   the **Marketplaces** tab, select `dev-tools` and enable auto-update. It's off
+   by default for non-official marketplaces.
 
 **Use in any project**
 ```
@@ -34,7 +37,8 @@ install the marketplace and plugin when they trust the folder:
 {
   "extraKnownMarketplaces": {
     "dev-tools": {
-      "source": { "source": "github", "repo": "cbdurietz/dev-tools" }
+      "source": { "source": "github", "repo": "cbdurietz/dev-tools" },
+      "autoUpdate": true
     }
   },
   "enabledPlugins": { "agent-team@dev-tools": true }
@@ -42,5 +46,35 @@ install the marketplace and plugin when they trust the folder:
 ```
 Each person still needs agent teams enabled (step 1 above).
 
-**Updating:** bump `version` in `claude/agent-team/.claude-plugin/plugin.json`,
-push, then run `/plugin marketplace update dev-tools` on each machine.
+## Updating
+
+Plugins here have no `version` field, so Claude Code uses the git commit as the
+version: every push counts as an update. Don't add `version` to a plugin.json
+or a marketplace entry, or that plugin stops updating until the number changes.
+
+- **With auto-update on**, pushed changes arrive automatically. Run
+  `/reload-plugins` to pick them up in a session that's already open, or start a
+  new one.
+- **To update by hand:** open `/plugin`, go to **Marketplaces**, select
+  `dev-tools` and choose **Update marketplace** (updates all its plugins), or run
+  `claude plugin update agent-team@dev-tools`. Then `/reload-plugins`.
+  `/plugin marketplace update dev-tools` alone only refreshes the plugin list;
+  it doesn't update installed plugins.
+- **New skills, agents or hooks** in an existing plugin arrive with a normal
+  update. **A new plugin** in the marketplace needs a one-time
+  `/plugin install <name>@dev-tools` on each machine.
+
+## Developing locally
+
+Load a plugin straight from this checkout, without installing it, so edits take
+effect at the next session start or after `/reload-plugins`:
+
+- One session: `claude --plugin-dir claude/agent-team`
+- Across sessions: add the marketplace from its local path, e.g.
+  `/plugin marketplace add ./dev-tools` from the parent folder.
+
+Before pushing, validate:
+```
+claude plugin validate .
+claude plugin validate claude/agent-team
+```
