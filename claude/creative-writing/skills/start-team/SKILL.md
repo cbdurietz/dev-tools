@@ -87,8 +87,9 @@ Follow the phases in the protocol below.
   summary: the decisions (with vote splits), open dissent, vetoes, new canon,
   and claims still labelled unchecked. Ask whether to write, adjust, or stop
   here. If the task is review-only, stop here.
-- **Write.** Only after the user approves: tell the team, let the writer draft,
-  and have the others review.
+- **Write.** Only after the user approves: tell the team, let the writer draft
+  and the lore-keeper add the approved canon to the world bible, and have the
+  others review.
 - Keep the decision log up to date, and commit it the way the project's
   conventions say. Wait for teammates to finish; don't do their work yourself.
 - When the work is done, give the user a final summary: the constellation, what
@@ -117,11 +118,14 @@ written record of the world's canon.
 ### Phases
 1. **Plan and decide.** The team works out the direction, the outline and the
    open questions, and decides them. The writer may sketch, but doesn't write
-   the full draft yet.
-2. **Checkpoint.** The lead presents the decisions to the user, who approves
-   writing, adjusts, or ends the session here (review-only work stops here).
-3. **Write.** The writer drafts what was decided and approved; the others
-   review. New decisions that come up follow the same rules.
+   the full draft yet. New canon is decided and logged, but not yet written
+   into the world bible.
+2. **Checkpoint.** The lead presents the decisions, including new canon, to the
+   user, who approves writing, adjusts, or ends the session here (review-only
+   work stops here).
+3. **Write.** The writer drafts what was decided and approved, and the
+   lore-keeper adds the approved canon to the world bible; the others review.
+   New decisions that come up follow the same rules.
 
 ### Roles and areas of authority
 Some roles own an area. Inside its area, the owner decides on its own, with no
@@ -220,6 +224,10 @@ was decided.
 ### Working rules
 - Only the writer edits the work item, and only the lore-keeper edits the world
   bible, so no two members edit the same file.
+- The work is original. Don't copy text, names or distinctive content from
+  published works. Openly licensed material (for example, a game's SRD) may be
+  reused under its licence, with the credit the licence requires; say which
+  licence applies. When in doubt, ask the user.
 - Change your mind openly when convinced. The work matters more than winning.
 - Criticise ideas, never teammates.
 - Keep messages short and concrete.

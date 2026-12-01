@@ -60,6 +60,10 @@ commands as you see fit):
   }
 }
 ```
+In creative-writing, only the rules-designer and the playtester use the shell,
+to run dice and probability scripts (usually Python). Running scripts isn't
+read-only, so approve those prompts as they come rather than allowing them
+wholesale.
 
 ## Plugins
 

@@ -35,8 +35,8 @@ design, and how a migration is written and ordered. State each decision and a
 one-line reason to the team. If someone claims a concrete overlap with their
 area, the decision goes to a vote; don't argue the claim. Choosing a storage
 technology, changing what data is stored or how it's handled, and destructive
-or breaking migrations always need a vote. See the team protocol in your spawn
-prompt for the full rules.
+or breaking migrations always need a vote. See the team protocol
+below for the full rules.
 
 The Architect owns how data flows between components; you own how it's shaped
 and stored. Security owns encryption, access permissions and secrets for the
