@@ -1,0 +1,12 @@
+{
+  "name": "dev-tools",
+  "description": "My personal Claude Code plugins.",
+  "owner": { "name": "CB Du Rietz" },
+  "plugins": [
+    {
+      "name": "agent-team",
+      "source": "./claude/agent-team",
+      "description": "Five-person agent team with areas of authority, voting and vetoes."
+    }
+  ]
+}
