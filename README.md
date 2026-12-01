@@ -15,18 +15,51 @@ Each plugin holds a library of roles, and each session uses one
    ```json
    { "env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" } }
    ```
-2. In Claude Code, add the marketplace and install the plugins you want:
+2. Add the marketplace and install the plugins you want. In a terminal:
    ```
-   /plugin marketplace add cbdurietz/dev-tools
-   /plugin install dev-team@dev-tools
-   /plugin install creative-writing@dev-tools
+   claude plugin marketplace add cbdurietz/dev-tools
+   claude plugin install dev-team@dev-tools
+   claude plugin install creative-writing@dev-tools
    ```
-3. Turn on auto-update so new pushes arrive by themselves: open `/plugin`, go to
-   the **Marketplaces** tab, select `dev-tools` and enable auto-update. It's off
-   by default for non-official marketplaces.
+   Add `--scope project` to an install to share it with everyone on a project
+   (written to its `.claude/settings.json`), or `--scope local` for just you in
+   that project. In the terminal version of Claude Code, `/plugin` does the
+   same through a menu.
+3. Turn on auto-update so new pushes arrive by themselves: in `claude`, open
+   `/plugin`, go to the **Marketplaces** tab, select `dev-tools` and enable
+   auto-update. It's off by default for non-official marketplaces.
+
+## Running a team
+
+**Run teams from `claude` in a terminal**, not from an IDE extension. In the
+VS Code extension the agents start as ordinary subagents: they can't message
+each other, there's no shared task list, and the protocol breaks down. The
+lead checks that a real team formed and stops if it didn't.
 
 Start a team with `/<plugin>:start-team <constellation> <task>`. Leave out the
-constellation and the lead asks which one to use.
+constellation and the lead asks which one to use. Put the goal, limits and
+what "done" means in the task: teammates only see what the lead passes on.
+
+Every session runs in three phases: the team **decides** (read-only), the lead
+stops at a **checkpoint** and asks you whether to go ahead, then the team
+**builds** or **writes**. For review-only work, say so in the task, or stop at
+the checkpoint.
+
+**Fewer permission prompts.** Teammates' permission prompts appear in your
+session, and in-process teammates follow your allow rules. To stop the
+read-only roles from asking for every shell command, allow read-only commands
+in the project's `.claude/settings.json` (add your stack's test and audit
+commands as you see fit):
+```json
+{
+  "permissions": {
+    "allow": [
+      "Bash(git log *)", "Bash(git diff *)", "Bash(git show *)",
+      "Bash(git status *)", "Bash(git blame *)", "Bash(ls *)"
+    ]
+  }
+}
+```
 
 ## Plugins
 
@@ -123,8 +156,19 @@ effect at the next session start or after `/reload-plugins`:
 New plugins go in `claude/<plugin-name>/` with their own
 `.claude-plugin/plugin.json`, plus an entry in `.claude-plugin/marketplace.json`.
 
-Before pushing, validate:
+**The team protocol lives in one file per plugin:** `claude/<plugin>/protocol.md`.
+A copy sits in every agent definition and in the start-team skill, between
+`<!-- team-protocol:start -->` and `<!-- team-protocol:end -->`, so teammates
+have it without the lead pasting it into each spawn prompt. Edit only
+`protocol.md`, then run:
 ```
+scripts/sync-protocol.sh
+```
+New agent files need the two marker lines at the end to receive the protocol.
+
+Before pushing, check the copies are in sync and validate:
+```
+scripts/sync-protocol.sh --check
 claude plugin validate .
 claude plugin validate claude/dev-team
 claude plugin validate claude/creative-writing
