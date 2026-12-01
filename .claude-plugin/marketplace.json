@@ -4,9 +4,14 @@
   "owner": { "name": "CB Du Rietz" },
   "plugins": [
     {
-      "name": "agent-team",
-      "source": "./claude/agent-team",
+      "name": "dev-team",
+      "source": "./claude/dev-team",
       "description": "Software development agent team in backend, frontend or full constellations, with areas of authority, voting and vetoes."
+    },
+    {
+      "name": "creative-writing",
+      "source": "./claude/creative-writing",
+      "description": "Creative writing agent team in constellations for TTRPG rules, worldbuilding and adventures, with areas of authority, voting and vetoes."
     }
   ]
 }

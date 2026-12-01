@@ -39,12 +39,12 @@ subagents instead of teammates.
 
 | Name | Agent type |
 |---|---|
-| architect | agent-team:architect |
-| security | agent-team:security |
-| builder | agent-team:builder |
-| database | agent-team:database |
-| ux | agent-team:ux |
-| skeptic | agent-team:skeptic |
+| architect | dev-team:architect |
+| security | dev-team:security |
+| builder | dev-team:builder |
+| database | dev-team:database |
+| ux | dev-team:ux |
+| skeptic | dev-team:skeptic |
 
 Each teammate's spawn prompt must contain, in this order:
 1. The task, with all the context they need (they don't see this conversation)

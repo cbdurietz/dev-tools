@@ -1,6 +1,6 @@
 {
-  "name": "agent-team",
-  "displayName": "Agent Team",
+  "name": "dev-team",
+  "displayName": "Dev Team",
   "description": "A Claude Code software development team (architect, security, builder, database, ux, skeptic) in backend, frontend or full constellations, with areas of authority, voting and vetoes.",
   "author": { "name": "CB Du Rietz" },
   "license": "MIT"

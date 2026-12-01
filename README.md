@@ -3,13 +3,36 @@
 Personal development tools. The `claude/` folder holds Claude Code plugins,
 published through the marketplace in `.claude-plugin/marketplace.json`.
 
+Both plugins are **agent teams**: roles with distinct personalities and areas of
+authority that work together through a decision protocol (owners decide inside
+their area, cross-area questions go to a majority vote, some roles can veto).
+Each plugin holds a library of roles, and each session uses one
+**constellation**: a subset of the roles suited to the kind of work.
+
+## Setup (once per machine)
+
+1. Enable agent teams in `~/.claude/settings.json`:
+   ```json
+   { "env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" } }
+   ```
+2. In Claude Code, add the marketplace and install the plugins you want:
+   ```
+   /plugin marketplace add cbdurietz/dev-tools
+   /plugin install dev-team@dev-tools
+   /plugin install creative-writing@dev-tools
+   ```
+3. Turn on auto-update so new pushes arrive by themselves: open `/plugin`, go to
+   the **Marketplaces** tab, select `dev-tools` and enable auto-update. It's off
+   by default for non-official marketplaces.
+
+Start a team with `/<plugin>:start-team <constellation> <task>`. Leave out the
+constellation and the lead asks which one to use.
+
 ## Plugins
 
-### agent-team
-A software development agent team with areas of authority, majority voting and
-vetoes. Six roles: architect, security, builder (the only one who edits code,
-and who also scouts new tech), database, ux and skeptic. Each session uses one
-constellation:
+### dev-team
+A software development team. Six roles: architect, security, builder (the only
+one who edits code, and who also scouts new tech), database, ux and skeptic.
 
 | Constellation | Teammates | Use for |
 |---|---|---|
@@ -20,28 +43,39 @@ constellation:
 `full` has six voters, so a vote can tie. Until there's a better rule, a tied
 vote goes to you to decide.
 
-**One-time setup per machine**
-
-1. Enable agent teams in `~/.claude/settings.json`:
-   ```json
-   { "env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" } }
-   ```
-2. In Claude Code:
-   ```
-   /plugin marketplace add cbdurietz/dev-tools
-   /plugin install agent-team@dev-tools
-   ```
-3. Turn on auto-update so new pushes arrive by themselves: open `/plugin`, go to
-   the **Marketplaces** tab, select `dev-tools` and enable auto-update. It's off
-   by default for non-official marketplaces.
-
-**Use in any project**
 ```
-/agent-team:start-team backend Review how we handle login and propose improvements
+/dev-team:start-team backend Review how we handle login and propose improvements
 ```
-Leave out the constellation and the lead asks which one to use.
 
-**Offer the plugin automatically in a shared repo**
+Decisions are logged in `docs/decisions.md` in the project.
+
+### creative-writing
+A creative writing team, starting with tabletop RPG work. Seven roles:
+
+- **writer**: drafts the text; the only one who edits the work item
+- **lore-keeper**: consistency with the world (macro); the only one who edits
+  the world bible (`lore/` by default)
+- **continuity-keeper**: consistency inside the work item (micro)
+- **rules-designer**: mechanics, maths and balance
+- **audience-advocate**: the reader's or player's experience, accessibility and
+  content safety
+- **playtester**: breaks rules and adventures the way real players would
+- **critic**: devil's advocate for ideas and drafts
+
+| Constellation | Teammates | Use for |
+|---|---|---|
+| `ttrpg-rules` | rules-designer, writer, audience-advocate, playtester, critic | Game mechanics and rules text |
+| `world` | lore-keeper, writer, continuity-keeper, audience-advocate, critic | Worldbuilding, for games or fiction |
+| `adventure` | writer, lore-keeper, continuity-keeper, audience-advocate, playtester | Adventures, scenarios and campaigns |
+
+```
+/creative-writing:start-team adventure Write a one-shot heist in the harbour district for four level-3 characters
+```
+
+Decisions are logged in `docs/decisions.md` in the project, and new canon in the
+world bible.
+
+## Offer a plugin automatically in a shared repo
 
 Add this to the project's `.claude/settings.json`. Team members are prompted to
 install the marketplace and plugin when they trust the folder:
@@ -53,10 +87,11 @@ install the marketplace and plugin when they trust the folder:
       "autoUpdate": true
     }
   },
-  "enabledPlugins": { "agent-team@dev-tools": true }
+  "enabledPlugins": { "dev-team@dev-tools": true }
 }
 ```
-Each person still needs agent teams enabled (step 1 above).
+Use `creative-writing@dev-tools` (or both) for writing projects. Each person
+still needs agent teams enabled (setup step 1).
 
 ## Updating
 
@@ -69,7 +104,7 @@ or a marketplace entry, or that plugin stops updating until the number changes.
   new one.
 - **To update by hand:** open `/plugin`, go to **Marketplaces**, select
   `dev-tools` and choose **Update marketplace** (updates all its plugins), or run
-  `claude plugin update agent-team@dev-tools`. Then `/reload-plugins`.
+  `claude plugin update <plugin>@dev-tools`. Then `/reload-plugins`.
   `/plugin marketplace update dev-tools` alone only refreshes the plugin list;
   it doesn't update installed plugins.
 - **New skills, agents or hooks** in an existing plugin arrive with a normal
@@ -81,12 +116,16 @@ or a marketplace entry, or that plugin stops updating until the number changes.
 Load a plugin straight from this checkout, without installing it, so edits take
 effect at the next session start or after `/reload-plugins`:
 
-- One session: `claude --plugin-dir claude/agent-team`
+- One session: `claude --plugin-dir claude/dev-team` (or `claude/creative-writing`)
 - Across sessions: add the marketplace from its local path, e.g.
   `/plugin marketplace add ./dev-tools` from the parent folder.
+
+New plugins go in `claude/<plugin-name>/` with their own
+`.claude-plugin/plugin.json`, plus an entry in `.claude-plugin/marketplace.json`.
 
 Before pushing, validate:
 ```
 claude plugin validate .
-claude plugin validate claude/agent-team
+claude plugin validate claude/dev-team
+claude plugin validate claude/creative-writing
 ```
