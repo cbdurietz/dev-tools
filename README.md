@@ -6,8 +6,19 @@ published through the marketplace in `.claude-plugin/marketplace.json`.
 ## Plugins
 
 ### agent-team
-A five-person agent team: architect, security, builder (who also scouts new tech), ux and skeptic,
-with areas of authority, majority voting and vetoes.
+A software development agent team with areas of authority, majority voting and
+vetoes. Six roles: architect, security, builder (the only one who edits code,
+and who also scouts new tech), database, ux and skeptic. Each session uses one
+constellation:
+
+| Constellation | Teammates | Use for |
+|---|---|---|
+| `backend` | architect, security, builder, database, skeptic | Services, APIs, data, infrastructure |
+| `frontend` | architect, security, builder, ux, skeptic | User interfaces |
+| `full` | all six | Work that spans both |
+
+`full` has six voters, so a vote can tie. Until there's a better rule, a tied
+vote goes to you to decide.
 
 **One-time setup per machine**
 
@@ -26,8 +37,9 @@ with areas of authority, majority voting and vetoes.
 
 **Use in any project**
 ```
-/agent-team:start-team Review how we handle login and propose improvements
+/agent-team:start-team backend Review how we handle login and propose improvements
 ```
+Leave out the constellation and the lead asks which one to use.
 
 **Offer the plugin automatically in a shared repo**
 

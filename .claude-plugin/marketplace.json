@@ -6,7 +6,7 @@
     {
       "name": "agent-team",
       "source": "./claude/agent-team",
-      "description": "Five-person agent team with areas of authority, voting and vetoes."
+      "description": "Software development agent team in backend, frontend or full constellations, with areas of authority, voting and vetoes."
     }
   ]
 }

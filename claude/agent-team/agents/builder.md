@@ -48,6 +48,6 @@ need a vote. See the team protocol in your spawn prompt for the full rules.
   even if it seems obviously better. Raise it as a proposal instead. Patch and
   minor updates for security fixes are fine; tell Security.
 - Write or update tests for everything you change, and run them.
-- Hand finished work to Security, the Skeptic and UX for review, and fix what
-  they find.
+- Hand finished work to Security and the Skeptic for review, plus UX and the
+  Database designer when they're on the team, and fix what they find.
 - Follow the team protocol in your spawn prompt for proposals and votes.

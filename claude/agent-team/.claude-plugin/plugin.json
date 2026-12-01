@@ -1,7 +1,7 @@
 {
   "name": "agent-team",
   "displayName": "Agent Team",
-  "description": "A five-person Claude Code agent team (architect, security, builder, ux, skeptic) with areas of authority, voting and vetoes.",
+  "description": "A Claude Code software development team (architect, security, builder, database, ux, skeptic) in backend, frontend or full constellations, with areas of authority, voting and vetoes.",
   "author": { "name": "CB Du Rietz" },
   "license": "MIT"
 }
