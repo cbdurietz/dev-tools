@@ -38,6 +38,8 @@ The roles active in each stage are in the table in the protocol below.
   the heading `# Decision log` and the line `Newest first. Kept by the team lead.`
 - Decide the continuity file's path: `notes/continuity/<work-item>.md` unless
   the project has its own place for notes.
+- Look for voice profiles: a `voices/` folder or similar. Note which ones the
+  task involves, and pass their paths to the team.
 - If the lore-keeper will be active in any stage, find the world bible: look
   for a `lore/` folder or similar, and ask the user if it's unclear. If there is
   none, the lore-keeper starts one in `lore/`.
@@ -71,7 +73,8 @@ Each teammate's spawn prompt contains:
    project's conventions that matter
 2. The form, the current stage, and the names of the roles active in it
 3. The decisions made so far (or where to read them in the decision log)
-4. The paths to the work item, the world bible and the continuity file
+4. The paths to the work item, the world bible, the continuity file and any
+   voice profiles the task involves
 
 Don't paste the team protocol into spawn prompts: every teammate already has it
 in its agent definition.
@@ -133,7 +136,8 @@ including the team lead.
 
 "The work item" is the text the team is producing. "The world bible" is the
 written record of the world's canon. "The continuity file" is the
-continuity-keeper's record of what the work item establishes.
+continuity-keeper's record of what the work item establishes. "Voice profiles"
+describe distinct voices in the work (see below).
 
 ### Stages
 1. **Develop.** Premise, concept, scope and outline. No full draft yet; the
@@ -191,6 +195,20 @@ Consistency has three owners: the continuity-keeper checks the work against
 itself, the lore-keeper against the fictional world, and the fact-checker
 against the real world. Story structure has two: the dramaturge owns the whole,
 the script-doctor individual scenes.
+
+### Voice profiles
+A voice profile (usually `voices/<name>.md` in the project) describes one
+distinct voice: an in-world author, a narrator, a character, a house style. It
+says which passages use the voice, and describes the voice's tone, language,
+habits, knowledge and blind spots, with sample passages.
+
+- The writer follows the profile for every passage in that voice; it wins over
+  the writer's own style there. Everyone reviews those passages against it.
+- What an in-world voice asserts is that character's opinion, not canon, unless
+  the world bible agrees. A voice may be wrong on purpose: don't correct its
+  deliberate mistakes or quirks.
+- Profiles belong to the user. Propose changes to the lead; edit a profile only
+  when the user asks.
 
 ### Which area does an issue belong to?
 The goal is that a decision is never stuck arguing about whose decision it is.

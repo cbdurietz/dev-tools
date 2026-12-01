@@ -130,6 +130,13 @@ example), the lead brings it in for that decision.
 Decisions are logged in `docs/decisions.md` in the project, and approved canon
 in the world bible.
 
+**Voice profiles.** For a distinct voice, such as an in-world author's notes,
+a narrator or a character, add a profile to `voices/` in your writing project.
+The writer follows it for passages in that voice, and the rest of the team
+reviews against it. See
+[claude/creative-writing/examples/voices/](claude/creative-writing/examples/voices/)
+for how to write one and a complete example (an in-world scholar).
+
 ## Offer a plugin automatically in a shared repo
 
 Add this to the project's `.claude/settings.json`. Team members are prompted to
