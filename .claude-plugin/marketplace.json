@@ -11,7 +11,7 @@
     {
       "name": "creative-writing",
       "source": "./claude/creative-writing",
-      "description": "Creative writing agent team in constellations for TTRPG rules, worldbuilding and adventures, with areas of authority, voting and vetoes."
+      "description": "Creative writing agent team for fiction, scripts and tabletop RPGs, with roles brought in stage by stage, areas of authority, voting and vetoes."
     }
   ]
 }

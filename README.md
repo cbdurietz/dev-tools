@@ -6,8 +6,9 @@ published through the marketplace in `.claude-plugin/marketplace.json`.
 Both plugins are **agent teams**: roles with distinct personalities and areas of
 authority that work together through a decision protocol (owners decide inside
 their area, cross-area questions go to a majority vote, some roles can veto).
-Each plugin holds a library of roles, and each session uses one
-**constellation**: a subset of the roles suited to the kind of work.
+Each plugin holds a library of roles, and a session uses only the roles suited
+to the work: a fixed **constellation** in dev-team, and a different set per
+**stage** in creative-writing.
 
 ## Setup (once per machine)
 
@@ -36,14 +37,14 @@ VS Code extension the agents start as ordinary subagents: they can't message
 each other, there's no shared task list, and the protocol breaks down. The
 lead checks that a real team formed and stops if it didn't.
 
-Start a team with `/<plugin>:start-team <constellation> <task>`. Leave out the
-constellation and the lead asks which one to use. Put the goal, limits and
-what "done" means in the task: teammates only see what the lead passes on.
+Start a team with `/<plugin>:start-team <constellation or form> <task>`. Leave
+out the constellation or form and the lead asks which one to use. Put the
+goal, limits and what "done" means in the task: teammates only see what the
+lead passes on.
 
-Every session runs in three phases: the team **decides** (read-only), the lead
-stops at a **checkpoint** and asks you whether to go ahead, then the team
-**builds** or **writes**. For review-only work, say so in the task, or stop at
-the checkpoint.
+The lead always stops at a **checkpoint** and asks you before the team goes
+on: in dev-team between deciding and building, in creative-writing after every
+stage. For review-only work, say so in the task, or stop at the checkpoint.
 
 **Fewer permission prompts.** Teammates' permission prompts appear in your
 session, and in-process teammates follow your allow rules. To stop the
@@ -87,30 +88,47 @@ vote goes to you to decide.
 Decisions are logged in `docs/decisions.md` in the project.
 
 ### creative-writing
-A creative writing team, starting with tabletop RPG work. Seven roles:
+A creative writing team for fiction, scripts and tabletop RPGs. Eleven roles:
 
 - **writer**: drafts the text; the only one who edits the work item
-- **lore-keeper**: consistency with the world (macro); the only one who edits
+- **dramaturge**: story structure and meaning: outline, arcs, theme, pacing
+- **script-doctor**: scenes, dialogue and script format
+- **lore-keeper**: consistency with the fictional world; the only one who edits
   the world bible (`lore/` by default)
-- **continuity-keeper**: consistency inside the work item (micro)
-- **rules-designer**: mechanics, maths and balance
+- **continuity-keeper**: consistency inside the work item; keeps a continuity
+  file (`notes/continuity/<work-item>.md` by default) so later sessions can
+  pick up where it left off
+- **fact-checker**: accuracy about the real world, with sources
+- **rules-designer**: game mechanics, maths and balance
 - **audience-advocate**: the reader's or player's experience, accessibility and
   content safety
+- **proofreader**: spelling, grammar, consistency and formatting
 - **playtester**: breaks rules and adventures the way real players would
 - **critic**: devil's advocate for ideas and drafts
 
-| Constellation | Teammates | Use for |
-|---|---|---|
-| `ttrpg-rules` | rules-designer, writer, audience-advocate, playtester, critic | Game mechanics and rules text |
-| `world` | lore-keeper, writer, continuity-keeper, audience-advocate, critic | Worldbuilding, for games or fiction |
-| `adventure` | writer, lore-keeper, continuity-keeper, audience-advocate, playtester | Adventures, scenarios and campaigns |
+You pick a **form**, and the team works through up to four **stages**, with
+only the roles each stage needs active. The lead brings roles in and lets them
+go as stages change, and stops for your approval after each stage.
 
+| Form | develop | draft | revise | polish |
+|---|---|---|---|---|
+| `fiction` | writer, dramaturge, critic | writer, dramaturge, continuity-keeper | writer, dramaturge, continuity-keeper, audience-advocate, critic | writer, proofreader, fact-checker |
+| `script` | writer, dramaturge, critic | writer, dramaturge, script-doctor | writer, dramaturge, script-doctor, audience-advocate, critic | writer, proofreader, continuity-keeper |
+| `adventure` | writer, lore-keeper, dramaturge | writer, rules-designer, continuity-keeper | writer, lore-keeper, continuity-keeper, audience-advocate, playtester | writer, proofreader, continuity-keeper |
+| `ttrpg-rules` | rules-designer, writer, critic | rules-designer, writer, playtester | rules-designer, writer, playtester, audience-advocate, critic | writer, proofreader, rules-designer |
+| `world` | lore-keeper, writer, critic | lore-keeper, writer, continuity-keeper | lore-keeper, writer, continuity-keeper, audience-advocate, critic | writer, proofreader, continuity-keeper |
+
+A session starts at `develop` unless you name another stage, and can cover one
+stage or several:
 ```
 /creative-writing:start-team adventure Write a one-shot heist in the harbour district for four level-3 characters
+/creative-writing:start-team fiction polish Proofread and fact-check chapters 1-3 in manuscript/
 ```
+If a stage needs a role that isn't active (a canon question during polish, for
+example), the lead brings it in for that decision.
 
-Decisions are logged in `docs/decisions.md` in the project, and new canon in the
-world bible.
+Decisions are logged in `docs/decisions.md` in the project, and approved canon
+in the world bible.
 
 ## Offer a plugin automatically in a shared repo
 

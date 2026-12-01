@@ -1,7 +1,7 @@
 {
   "name": "creative-writing",
   "displayName": "Creative Writing",
-  "description": "A Claude Code creative writing team (writer, lore keeper, continuity keeper, rules designer, audience advocate, playtester, critic) in constellations for TTRPG rules, worldbuilding and adventures, with areas of authority, voting and vetoes.",
+  "description": "A Claude Code creative writing team for fiction, scripts and tabletop RPGs: eleven roles brought in stage by stage (develop, draft, revise, polish), with areas of authority, voting and vetoes.",
   "author": { "name": "CB Du Rietz" },
   "license": "MIT"
 }
