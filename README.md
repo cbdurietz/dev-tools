@@ -32,8 +32,9 @@ to the work: a fixed **constellation** in dev-team, and a different set per
    claude plugin install dev-team@dev-tools
    claude plugin install creative-writing@dev-tools
    claude plugin install grill@dev-tools
+   claude plugin install ado@dev-tools
    ```
-   grill doesn't need agent teams (step 1).
+   grill and ado don't need agent teams (step 1).
    Add `--scope project` to an install to share it with everyone on a project
    (written to its `.claude/settings.json`), or `--scope local` for just you in
    that project. In the terminal version of Claude Code, `/plugin` does the
@@ -166,6 +167,29 @@ until you confirm you agree.
 
 Copied unchanged from [mattpocock/skills](https://github.com/mattpocock/skills)
 (MIT); see [claude/skills/grilling/UPSTREAM.md](claude/skills/grilling/UPSTREAM.md).
+
+### ado
+`ado-conventions` holds SAFe-style conventions for Azure DevOps projects that
+use the Agile process: what an Epic, a Feature and a User Story are, how to
+tell them apart, sizing rules, required fields and description templates. It
+also covers creating and linking items through Microsoft's Azure DevOps MCP
+server (`@azure-devops/mcp`). Claude uses it when you ask it to create,
+classify, size or review work items, and other skills can build on it.
+
+```
+Is "self-service invoice disputes" an Epic or a Feature? Create it in ADO.
+```
+
+Before using it on a real backlog:
+- Fill in the `FILL` values in
+  [references/company.md](claude/skills/ado-conventions/references/company.md):
+  organization, project, sprint length and so on. The template language is set
+  to Swedish (`sv`); English templates are used when it's unset.
+- Add the Azure DevOps MCP server, for example
+  `claude mcp add --scope local azure-devops -- npx -y @azure-devops/mcp <org> --authentication azcli -d core work work-items search`.
+- Try the cases in
+  [TESTING.md](claude/skills/ado-conventions/TESTING.md) against a sandbox
+  project first.
 
 ## Offer a plugin automatically in a shared repo
 

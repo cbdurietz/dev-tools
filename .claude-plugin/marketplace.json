@@ -21,6 +21,14 @@
       "author": { "name": "CB Du Rietz" },
       "license": "MIT",
       "skills": ["./grilling", "./grill-me"]
+    },
+    {
+      "name": "ado",
+      "source": "./claude/skills",
+      "strict": false,
+      "description": "SAFe-style conventions for Azure DevOps Epics, Features and User Stories: definitions, sizing, required fields, templates, and creating and linking items through the Azure DevOps MCP server.",
+      "author": { "name": "CB Du Rietz" },
+      "skills": ["./ado-conventions"]
     }
   ]
 }
