@@ -106,7 +106,7 @@ what was left out.
 | Acceptance Criteria (`Microsoft.VSTS.Common.AcceptanceCriteria`) | n/a | required, as a section in Description | required, in its own field |
 | Area Path (`System.AreaPath`) | required | required | required |
 | Value Area (`Microsoft.VSTS.Common.ValueArea`) | required | required | required |
-| Priority (`Microsoft.VSTS.Common.Priority`) | required | | recommended |
+| Priority (`Microsoft.VSTS.Common.Priority`) | required | recommended | recommended |
 | Story Points (`Microsoft.VSTS.Scheduling.StoryPoints`) | | | required |
 | Parent link | | recommended (Epic) | required (Feature) |
 | Target Date (`Microsoft.VSTS.Scheduling.TargetDate`) | recommended | recommended | |
@@ -121,6 +121,11 @@ Notes:
   Feature acceptance criteria under their own heading in the Description, as
   the Feature template does.
 - Always set Value Area and Priority explicitly, even where ADO has a default.
+  Priority is 2 unless the person gives a reason for 1 (a hard deadline, or
+  something broken that blocks work) or says it can wait (3).
+- Target Date must be a concrete date. When the person names a vague deadline
+  ("by the annual closing in February"), propose a specific date as your
+  recommended answer and let them confirm it.
 - Add the custom or extra fields that `company.md` lists, with the same
   required or recommended status it gives them.
 - Area Path defaults to the root in `company.md`. Ask when the item clearly
@@ -144,6 +149,10 @@ be something a tester can check as true or false.
 
 - **Story Points** use the Fibonacci scale: 1, 2, 3, 5, 8, 13.
 - **More than 8 points blocks creation.** Suggest a split (below) instead.
+- **Exception:** Stories tagged `idea-to-backlog` (created from a business
+  interview by the idea-to-backlog skill) may be created without Story Points.
+  The team estimates them at refinement. When reviewing, flag one that is
+  still unestimated once it's in a sprint.
 - **13 is allowed only on a spike** (a time-boxed investigation whose result
   is knowledge, not shippable function). Start the title with "Spike:", add
   the tag `spike`, and warn that a 13 is a risk.

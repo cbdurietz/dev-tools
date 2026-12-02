@@ -26,9 +26,9 @@
       "name": "ado",
       "source": "./claude/skills",
       "strict": false,
-      "description": "SAFe-style conventions for Azure DevOps Epics, Features and User Stories: definitions, sizing, required fields, templates, and creating and linking items through the Azure DevOps MCP server.",
+      "description": "Azure DevOps backlog skills: SAFe-style conventions for Epics, Features and User Stories, and an interview that turns a business idea into backlog items. idea-to-backlog needs the grill bundle.",
       "author": { "name": "CB Du Rietz" },
-      "skills": ["./ado-conventions"]
+      "skills": ["./ado-conventions", "./idea-to-backlog"]
     }
   ]
 }

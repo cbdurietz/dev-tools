@@ -12,6 +12,8 @@ default named in the same row and mentions once that it isn't set.
 | Planning period (Feature time box) | `FILL` (quarter, PI of N sprints, …) | One quarter |
 | Template language | `sv` | `en` |
 | Who approves new Epics | `FILL` | Nobody named; mention that Epics usually need an owner's approval |
+| Intake area path (items from idea-to-backlog) | `FILL` | The area path root |
+| Intake owner (who triages items tagged `idea-to-backlog`, and gets drafts when someone can't write to ADO) | `FILL` | The person's own product owner |
 
 `sv` uses [templates.sv.md](templates.sv.md) and `en` uses
 [templates.en.md](templates.en.md).

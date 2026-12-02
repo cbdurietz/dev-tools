@@ -8,6 +8,19 @@ does, so another MCP server or the `az boards` CLI can do the same.
 
 Always pass `project` (from `company.md`), so the server doesn't prompt for one.
 
+**Hosted server (untested).** Microsoft also runs a hosted Azure DevOps MCP
+server at `https://mcp.dev.azure.com/{organization}`, signing in with
+Microsoft Entra ID, which is what claude.ai would use. Nothing here has been
+tested against it, and its tool names and parameters may differ. When you
+are connected to it, follow the plain-words description of each step below
+and pick the matching tool from the server's own tool list.
+
+## Add a comment
+
+**Tool:** `wit_work_item_comment_write` with `action: "add"`, `workItemId`
+and `text` (Markdown by default). Use it to add information to an existing
+item without changing its fields.
+
 ## Create an item
 
 **Tool:** `wit_work_item_write` with `action: "create"`, `workItemType`
@@ -61,6 +74,9 @@ one call.
 }
 ```
 
+For a *Related* link between two separate items, use the same call with
+`type: "related"`.
+
 Afterwards the child has `System.Parent` set. An item can have only one
 parent. To move it, remove the old link first (`action: "unlink"`, `id`,
 `type: "parent"`).
@@ -87,10 +103,11 @@ To check which fields a type has in a new organization, use `action:
 
 Use both routes, because each misses things the other finds:
 
-1. **Full-text search:** `search_workitem` with `searchText` (a few key words),
+1. **Full-text search:** `search_workitem` with `searchText`,
    `project: ["<project>"]` and `workItemType: ["Epic", "Feature", "User
-   Story"]`. It matches loosely and ranks results, but **items created in the
-   last few minutes are not indexed yet**.
+   Story"]`. Run **one search per key word** (or word stem), not one search
+   with several words: multi-word searches often return nothing. Items created
+   in the last few minutes are not indexed yet.
 2. **WIQL:** `wit_query` with `action: "wiql"`, for example:
 
    ```sql
@@ -103,8 +120,15 @@ Use both routes, because each misses things the other finds:
    ```
 
    This finds new items right away, but `CONTAINS WORDS` matches whole words
-   only ("faktura" doesn't find "fakturor"), so try word forms. It returns
-   **IDs only**: fetch titles and types with `wit_work_item` `get_batch`.
+   only ("faktura" doesn't find "fakturor"). For each key concept, OR together
+   its common word forms (singular, plural, definite, compounds such as
+   "fakturatvist") in **both** Title and Description. It returns **IDs
+   only**: fetch them with `wit_work_item` `get_batch` and
+   `fields: ["System.WorkItemType", "System.Title", "System.State",
+   "System.Parent"]`.
+
+Before choosing an item as parent, or deciding it is the same thing, read
+its Description (`get` with the item's `id`), not just its title.
 
 Include User Stories in the search: an idea that "should be a Feature" often
 already exists as a pile of Stories.

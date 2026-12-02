@@ -169,7 +169,22 @@ Copied unchanged from [mattpocock/skills](https://github.com/mattpocock/skills)
 (MIT); see [claude/skills/grilling/UPSTREAM.md](claude/skills/grilling/UPSTREAM.md).
 
 ### ado
-`ado-conventions` holds SAFe-style conventions for Azure DevOps projects that
+Two skills for Azure DevOps backlogs.
+
+**`idea-to-backlog`** is for the business side. Someone describes a rough idea,
+and Claude interviews them in plain language (in Swedish by default), a few
+questions at a time. It checks the backlog for anything similar, explains
+whether the idea is an Epic, a Feature or a User Story and why, and creates the
+items after one confirmation. Items get the tag `idea-to-backlog` so a product
+owner can triage them; estimates and business value are left for refinement.
+It uses the `grilling` skill for the interview, so install the **grill**
+bundle too.
+
+```
+Jag har en idé: kunderna borde kunna bestrida fakturor själva.
+```
+
+**`ado-conventions`** holds SAFe-style conventions for Azure DevOps projects that
 use the Agile process: what an Epic, a Feature and a User Story are, how to
 tell them apart, sizing rules, required fields and description templates. It
 also covers creating and linking items through Microsoft's Azure DevOps MCP
@@ -188,8 +203,9 @@ Before using it on a real backlog:
 - Add the Azure DevOps MCP server, for example
   `claude mcp add --scope local azure-devops -- npx -y @azure-devops/mcp <org> --authentication azcli -d core work work-items search`.
 - Try the cases in
-  [TESTING.md](claude/skills/ado-conventions/TESTING.md) against a sandbox
-  project first.
+  [ado-conventions/TESTING.md](claude/skills/ado-conventions/TESTING.md) and
+  [idea-to-backlog/TESTING.md](claude/skills/idea-to-backlog/TESTING.md)
+  against a sandbox project first.
 
 ## Offer a plugin automatically in a shared repo
 

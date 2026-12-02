@@ -81,6 +81,10 @@ feature}.
 
 {vad featuren gör, i några meningar}
 
+## Ingår inte (valfritt)
+
+- {vad som uttryckligen inte ingår}
+
 ## Acceptanskriterier
 
 - [ ] {testbart påstående}
@@ -139,9 +143,13 @@ v2-klienten.
 ```markdown
 Som {roll} vill jag {förmåga} så att {nytta}.
 
+## Ingår inte (valfritt)
+
+- {vad som uttryckligen inte ingår}
+
 ## Anteckningar (valfritt)
 
-{bakgrund, länkar, öppna frågor}
+{bakgrund, länkar}
 ```
 
 **Acceptance Criteria** (eget fält):

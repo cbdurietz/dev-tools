@@ -80,6 +80,10 @@ feature}.
 
 {what the feature does, in a few sentences}
 
+## Out of scope (optional)
+
+- {what's explicitly not included}
+
 ## Acceptance criteria
 
 - [ ] {testable statement}
@@ -138,9 +142,13 @@ client.
 ```markdown
 As a {role} I want {capability} so that {benefit}.
 
+## Out of scope (optional)
+
+- {what's explicitly not included}
+
 ## Notes (optional)
 
-{context, links, open questions}
+{context, links}
 ```
 
 **Acceptance Criteria** (its own field):
