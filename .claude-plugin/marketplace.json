@@ -12,6 +12,15 @@
       "name": "creative-writing",
       "source": "./claude/creative-writing",
       "description": "Creative writing agent team for fiction, scripts and tabletop RPGs, with roles brought in stage by stage, areas of authority, voting and vetoes."
+    },
+    {
+      "name": "grill",
+      "source": "./claude/skills",
+      "strict": false,
+      "description": "Relentless, round-based interview that stress-tests a plan, decision or idea. Copied from mattpocock/skills (MIT).",
+      "author": { "name": "CB Du Rietz" },
+      "license": "MIT",
+      "skills": ["./grilling", "./grill-me"]
     }
   ]
 }

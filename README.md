@@ -1,9 +1,19 @@
 # dev-tools
 
-Personal development tools. The `claude/` folder holds Claude Code plugins,
-published through the marketplace in `.claude-plugin/marketplace.json`.
+Personal development tools. The `claude/` folder holds Claude Code plugins and
+skills, published through the marketplace in `.claude-plugin/marketplace.json`.
 
-Both plugins are **agent teams**: roles with distinct personalities and areas of
+```
+claude/
+├── skills/<skill-name>/   self-contained skills, the reusable unit
+├── dev-team/              agent-team plugin
+└── creative-writing/      agent-team plugin
+```
+
+There are two kinds of plugin. **Skill bundles**, such as **grill**, are
+defined in `marketplace.json` as a list of skills from `claude/skills/`; see
+[Skills and bundles](#skills-and-bundles). **dev-team** and
+**creative-writing** are **agent teams**: roles with distinct personalities and areas of
 authority that work together through a decision protocol (owners decide inside
 their area, cross-area questions go to a majority vote, some roles can veto).
 Each plugin holds a library of roles, and a session uses only the roles suited
@@ -21,7 +31,9 @@ to the work: a fixed **constellation** in dev-team, and a different set per
    claude plugin marketplace add cbdurietz/dev-tools
    claude plugin install dev-team@dev-tools
    claude plugin install creative-writing@dev-tools
+   claude plugin install grill@dev-tools
    ```
+   grill doesn't need agent teams (step 1).
    Add `--scope project` to an install to share it with everyone on a project
    (written to its `.claude/settings.json`), or `--scope local` for just you in
    that project. In the terminal version of Claude Code, `/plugin` does the
@@ -137,6 +149,24 @@ reviews against it. See
 [claude/creative-writing/examples/voices/](claude/creative-writing/examples/voices/)
 for how to write one and a complete example (an in-world scholar).
 
+### grill
+An interview that stress-tests a plan, decision or idea. Claude maps the topic
+as a tree of decisions, asks one numbered round of questions at a time (each
+with a recommended answer you can accept with "yes"), looks up facts itself,
+and keeps going until nothing is left unanswered. It doesn't act on the result
+until you confirm you agree.
+
+- `grilling` is the interview. Claude also uses it when you ask to be grilled,
+  and other skills can call it.
+- `/grill:grill-me` is a shortcut that only you can start.
+
+```
+/grill:grill-me I want to move our nightly batch jobs to event-driven processing
+```
+
+Copied unchanged from [mattpocock/skills](https://github.com/mattpocock/skills)
+(MIT); see [claude/skills/grilling/UPSTREAM.md](claude/skills/grilling/UPSTREAM.md).
+
 ## Offer a plugin automatically in a shared repo
 
 Add this to the project's `.claude/settings.json`. Team members are prompted to
@@ -178,12 +208,14 @@ or a marketplace entry, or that plugin stops updating until the number changes.
 Load a plugin straight from this checkout, without installing it, so edits take
 effect at the next session start or after `/reload-plugins`:
 
-- One session: `claude --plugin-dir claude/dev-team` (or `claude/creative-writing`)
-- Across sessions: add the marketplace from its local path, e.g.
-  `/plugin marketplace add ./dev-tools` from the parent folder.
+- One session: `claude --plugin-dir claude/dev-team` (or `claude/creative-writing`).
+  This doesn't work for skill bundles, which have no plugin folder of their own.
+- Across sessions, and for skill bundles: add the marketplace from its local
+  path, e.g. `/plugin marketplace add ./dev-tools` from the parent folder.
 
-New plugins go in `claude/<plugin-name>/` with their own
+New agent-team plugins go in `claude/<plugin-name>/` with their own
 `.claude-plugin/plugin.json`, plus an entry in `.claude-plugin/marketplace.json`.
+New skills go in `claude/skills/`; see [Skills and bundles](#skills-and-bundles).
 
 **The team protocol lives in one file per plugin:** `claude/<plugin>/protocol.md`.
 A copy sits in every agent definition and in the start-team skill, between
@@ -202,3 +234,45 @@ claude plugin validate .
 claude plugin validate claude/dev-team
 claude plugin validate claude/creative-writing
 ```
+The first command also checks the skill bundles.
+
+## Skills and bundles
+
+Each skill lives in its own folder, `claude/skills/<skill-name>/`, and is
+self-contained: everything it needs is inside that folder. That way a skill can
+also be used on its own, for example copied to `~/.claude/skills/` or uploaded
+to claude.ai.
+
+People can't install a single skill from a marketplace, only a plugin. So
+skills are published as **bundles**: entries in `marketplace.json` that point at
+`claude/skills` and list the skills they include:
+```json
+{
+  "name": "grill",
+  "source": "./claude/skills",
+  "strict": false,
+  "description": "...",
+  "skills": ["./grilling", "./grill-me"]
+}
+```
+- Keep `source` as `./claude/skills`. A bundle can't reach files outside its
+  source folder, because installing copies only that folder.
+- Put each skill in **one** bundle. Inside a plugin, skills are named
+  `<bundle>:<skill>`, so a skill in two bundles would show up twice under two
+  names.
+- Installing a bundle copies the whole `claude/skills/` folder, but only the
+  listed skills are loaded.
+
+## Copied external skills
+
+Skills from other people are copied into this repo rather than linked, so
+they keep working if the source disappears. For each one:
+
+1. Check that the license allows copying and changes, and put a copy of the
+   original `LICENSE` file in each copied skill's folder.
+2. Copy the files byte for byte first, all from one pinned upstream commit.
+3. Add an `UPSTREAM.md` to each copied skill's folder with the repository, the pinned commit, the date,
+   which file came from where, and every local change.
+4. Make local changes as separate, recorded edits, never silently. Where you
+   can, adapt behaviour from the calling skill instead of editing the copy, so
+   upstream updates stay a simple replace.
